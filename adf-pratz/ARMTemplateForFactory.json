@@ -366,6 +366,33 @@
 								}
 							]
 						}
+					},
+					{
+						"name": "databricks_job",
+						"type": "DatabricksJob",
+						"dependsOn": [
+							{
+								"activity": "ForEach1",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"jobId": "310799249067318"
+						},
+						"linkedServiceName": {
+							"referenceName": "azuredatabricks_LS",
+							"type": "LinkedServiceReference"
+						}
 					}
 				],
 				"policy": {
@@ -416,6 +443,7 @@
 				"annotations": []
 			},
 			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/azuredatabricks_LS')]",
 				"[concat(variables('factoryId'), '/datasets/azure_sql')]",
 				"[concat(variables('factoryId'), '/datasets/parquet_dynamic')]",
 				"[concat(variables('factoryId'), '/datasets/json_dynamic')]",
@@ -549,6 +577,29 @@
 						"type": "SecureString",
 						"value": "[parameters('azure_sql_db_password')]"
 					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/azuredatabricks_LS')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureDatabricks",
+				"typeProperties": {
+					"domain": "https://adb-7405610379335326.6.azuredatabricks.net",
+					"authentication": "MSI",
+					"workspaceResourceId": "/subscriptions/45e10a66-ef78-4889-800c-0a96039f6a60/resourceGroups/RG_adf_practice/providers/Microsoft.Databricks/workspaces/databricks-practice",
+					"newClusterNodeType": "Standard_DS3_v2",
+					"newClusterNumOfWorker": "1",
+					"newClusterSparkEnvVars": {
+						"PYSPARK_PYTHON": "/databricks/python3/bin/python3"
+					},
+					"newClusterVersion": "15.4.x-scala2.12",
+					"clusterOption": "Fixed",
+					"newClusterInitScripts": []
 				}
 			},
 			"dependsOn": []

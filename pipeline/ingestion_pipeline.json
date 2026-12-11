@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "ForEach1",
+				"name": "incremental_load",
 				"type": "ForEach",
 				"dependsOn": [],
 				"userProperties": [],
@@ -323,7 +323,7 @@
 				"type": "DatabricksJob",
 				"dependsOn": [
 					{
-						"activity": "ForEach1",
+						"activity": "incremental_load",
 						"dependencyConditions": [
 							"Succeeded"
 						]

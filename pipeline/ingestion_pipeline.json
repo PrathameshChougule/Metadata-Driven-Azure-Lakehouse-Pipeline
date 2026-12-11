@@ -317,6 +317,33 @@
 						}
 					]
 				}
+			},
+			{
+				"name": "databricks_job",
+				"type": "DatabricksJob",
+				"dependsOn": [
+					{
+						"activity": "ForEach1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"jobId": "310799249067318"
+				},
+				"linkedServiceName": {
+					"referenceName": "azuredatabricks_LS",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"parameters": {

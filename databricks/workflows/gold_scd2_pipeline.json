@@ -1,0 +1,20 @@
+{
+  "id": "2324325f-cf63-473e-b6cd-4b8386571991",
+  "pipeline_type": "WORKSPACE",
+  "name": "gold_pipeline",
+  "libraries": [
+    {
+      "glob": {
+        "include": "/Workspace/Users/prathameshc656@gmail.com/spotifyproject/spotify_ab/src/gold/gold_pipeline/transformations/**"
+      }
+    }
+  ],
+  "schema": "gold",
+  "continuous": false,
+  "development": false,
+  "photon": true,
+  "channel": "CURRENT",
+  "catalog": "spotify_catalog",
+  "serverless": true,
+  "root_path": "/Workspace/Users/prathameshc656@gmail.com/spotifyproject/spotify_ab/src/gold/gold_pipeline"
+}
